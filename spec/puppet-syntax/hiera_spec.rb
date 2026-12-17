@@ -3,7 +3,7 @@
 require 'spec_helper'
 
 describe PuppetSyntax::Hiera do
-  let(:subject) { described_class.new }
+  subject { described_class.new }
 
   it 'expects an array of files' do
     expect { subject.check(nil) }.to raise_error(/Expected an array of files/)

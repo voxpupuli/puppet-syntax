@@ -94,14 +94,6 @@ RSpec/SpecFilePathFormat:
     - 'spec/puppet-syntax/templates_spec.rb'
     - 'spec/puppet-syntax_spec.rb'
 
-# Offense count: 3
-# This cop supports safe autocorrection (--autocorrect).
-RSpec/SubjectDeclaration:
-  Exclude:
-    - 'spec/puppet-syntax/hiera_spec.rb'
-    - 'spec/puppet-syntax/manifests_spec.rb'
-    - 'spec/puppet-syntax/templates_spec.rb'
-
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
 # Configuration parameters: EnforcedStyle.
