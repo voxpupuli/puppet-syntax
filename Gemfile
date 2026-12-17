@@ -31,5 +31,5 @@ end
 
 group :release, optional: true do
   gem 'faraday-retry', '~> 2.1', require: false
-  gem 'github_changelog_generator', '~> 1.20.0', require: false
+  gem 'github_changelog_generator', '~> 1.22', require: false
 end
