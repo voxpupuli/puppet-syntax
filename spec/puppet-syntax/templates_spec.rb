@@ -3,7 +3,8 @@
 require 'spec_helper'
 
 describe PuppetSyntax::Templates do
-  let(:subject) { described_class.new }
+  subject { described_class.new }
+
   let(:conditional_warning_regex) do
     # ruby 3.4 uses '= ,ruby 2.6 to 3.3 uses `=
     /2: warning: found [`']= literal' in conditional/
@@ -34,7 +35,7 @@ describe PuppetSyntax::Templates do
     res = subject.check(files)
 
     expect(res[:errors].size).to eq(1)
-    expect(res[:errors][0]).to match(/2: syntax error/)
+    expect(res[:errors][0]).to include('2: syntax error')
   end
 
   it 'catches Ruby warnings' do
@@ -59,7 +60,7 @@ describe PuppetSyntax::Templates do
 
     expect(res[:warnings].size).to eq(1)
     expect(res[:errors].size).to eq(1)
-    expect(res[:errors][0]).to match(/2: syntax error/)
+    expect(res[:errors][0]).to include('2: syntax error')
     expect(res[:warnings][0]).to match(conditional_warning_regex)
   end
 
@@ -92,7 +93,7 @@ describe PuppetSyntax::Templates do
     res = subject.check(files)
 
     expect(res[:errors].size).to eq(1)
-    expect(res[:errors][0]).to match(/This Type-Name has no effect/)
+    expect(res[:errors][0]).to include('This Type-Name has no effect')
   end
 
   it 'reads more than one valid file' do
@@ -108,7 +109,7 @@ describe PuppetSyntax::Templates do
     res = subject.check(files)
 
     expect(res[:errors].size).to eq(2)
-    expect(res[:errors][0]).to match(/This Type-Name has no effect/)
+    expect(res[:errors][0]).to include('This Type-Name has no effect')
     expect(res[:errors][1]).to match(/Syntax error at '}' \(file: \S*\/fail_error_also.epp, line: 2, column: 4\)/)
   end
 
